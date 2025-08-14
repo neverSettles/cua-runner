@@ -1,0 +1,58 @@
+[project]
+name = "cua-runner-cli"
+version = "0.1.0"
+description = "Command-line interface for the CUA-sdk package for computer automation"
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+authors = [
+    {name = "CUA Team", email = "team@cua.dev"}
+]
+keywords = ["computer-use", "automation", "ai", "claude", "openai", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+    "Topic :: System :: Systems Administration",
+]
+
+dependencies = [
+    # Additional dependencies for examples
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",  # For beautiful console output
+    "typer>=0.9.0",  # For CLI interface
+    # Dependencies from CUA-sdk
+    "httpx>=0.24.0",
+    "pydantic>=2.0.0",
+    "playwright>=1.40.0",
+    "browser-use>=0.5.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+cua-demo = "cua_cli.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cua_cli"]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
